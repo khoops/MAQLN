@@ -7,6 +7,7 @@ import java.net.URLConnection;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -41,7 +42,17 @@ public class APIIngest {
 
             JsonNode questions = root.path("QuestionsList").path("Question");
 
-            for (JsonNode node : questions) {
+            //To catch instances where the window of dates is narrow enough that 
+            //a single question exists in a window, which would otherwise caus eJackson to fail, as a single instance 
+            //is consider an Object, not a List
+            Iterable<JsonNode> items;
+            if (questions.isObject()) {
+                items = List.of(questions);
+            } else {
+                items = questions;
+            }
+
+            for (JsonNode node : items) {
                 // Defines key for hashmap from documentId as int
                 int key = node.path("DocumentId").asInt();
                 if (!questionMap.containsKey(key)) {

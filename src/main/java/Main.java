@@ -37,8 +37,6 @@ public class Main {
                 APIIngest.fetchQuestionDetails(questionMap, answeredUrl);
                 System.out.println(answeredApi);
 
-                Print.printToJSON(questionMap);
-
                 System.out.println(
                         "Dates ingested = " + dateMinusDays.minusDays(daysToSubtract) + " until " + dateMinusDays);
 
