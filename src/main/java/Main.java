@@ -16,6 +16,8 @@ public class Main {
         LocalDate tabledEndDate = LocalDate.now(); // returns today as the most recent day
         LocalDate tabledStartDate = assemblyStartDate;
 
+        int daysToSubtract = 100;
+
         LocalDate answeredEndDate = LocalDate.now(); // returns today as the most recent day
         LocalDate answeredStartDate = assemblyStartDate;
 
@@ -27,18 +29,26 @@ public class Main {
         APIIngest.fetchQuestionDetails(questionMap, tabledUrl);
         System.out.println(tabledApi);
 
-        while (dateMinusDays.isAfter(assemblyStartDate)) {
-            String answeredApi = ("https://data.niassembly.gov.uk/questions.asmx/GetQuestionsForWrittenAnswer_AnsweredInRange_JSON?startDate="
-                    + dateMinusDays.minusDays(30) + "&endDate=" + dateMinusDays);
-            URL answeredUrl = new URL(answeredApi);
-            APIIngest.fetchQuestionDetails(questionMap, answeredUrl);
-            System.out.println(answeredApi);
+        try {
+            while (dateMinusDays.isAfter(assemblyStartDate)) {
+                String answeredApi = ("https://data.niassembly.gov.uk/questions.asmx/GetQuestionsForWrittenAnswer_AnsweredInRange_JSON?startDate="
+                        + dateMinusDays.minusDays(daysToSubtract) + "&endDate=" + dateMinusDays);
+                URL answeredUrl = new URL(answeredApi);
+                APIIngest.fetchQuestionDetails(questionMap, answeredUrl);
+                System.out.println(answeredApi);
 
-            Print.printToJSON(questionMap);
+                Print.printToJSON(questionMap);
 
-            System.out.println("Dates ingested = " + dateMinusDays.minusDays(30) + " until " + dateMinusDays);
+                System.out.println(
+                        "Dates ingested = " + dateMinusDays.minusDays(daysToSubtract) + " until " + dateMinusDays);
 
-            dateMinusDays = dateMinusDays.minusDays(30);
+                dateMinusDays = dateMinusDays.minusDays(daysToSubtract);
+            }
+        } finally {
+            Print.printToJSON(questionMap); // this should prevent high memory cost of writing in the loop, which
+                                            // catching situations where the ingest fails and writing everything up
+                                            // until the error.
+
         }
 
     }
