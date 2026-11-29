@@ -35,11 +35,35 @@ public class SetterHelperMethodsTest {
         assertFalse(SetterHelperMethods.isMissing("string"));
     }
 
-    // arseBolean
+    // ParseBolean
+   
     @Test
-    void testParseBoolean() {
-
+    void parseBoolean_true() {
+        assertTrue(SetterHelperMethods.parseBoolean("priorityRequest", "true"));
     }
+
+    @Test
+    void parseBoolean_false() {
+        assertFalse(SetterHelperMethods.parseBoolean("priorityRequest", "false"));
+    }
+
+    @Test
+    void parseBoolean_ignoresCaseAndSpaces() {
+        assertTrue(SetterHelperMethods.parseBoolean("priorityRequest", " TRUE "));
+    }
+
+    @Test
+    void parseBoolean_throws_whenNull() {
+        assertThrows(IllegalArgumentException.class,
+                () -> SetterHelperMethods.parseBoolean("priorityRequest", null));
+    }
+
+    @Test
+    void parseBoolean_throws_whenString() {
+        assertThrows(IllegalArgumentException.class,
+                () -> SetterHelperMethods.parseBoolean("priorityRequest", "correct"));
+    }
+
 
     // parseDate
 
