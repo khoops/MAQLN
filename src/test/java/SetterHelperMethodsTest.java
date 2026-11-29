@@ -3,47 +3,72 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
+
 import org.junit.jupiter.api.Test;
 
 public class SetterHelperMethodsTest {
-   
-   
-// isMissing
+
+    // isMissing
 
     @Test
 
     void isMissing_true_whenNull() {
         assertTrue(SetterHelperMethods.isMissing(null));
-    
-    }  @Test
+
+    }
+
+    @Test
     void isMissing_true_whenEmpty() {
         assertTrue(SetterHelperMethods.isMissing(""));
-    
-    }  @Test
+
+    }
+
+    @Test
     void isMissing_true_whenBlank() {
         assertTrue(SetterHelperMethods.isMissing(" "));
-    
+
     }
+
     @Test
     void isMissing_false_whenHasText() {
         assertFalse(SetterHelperMethods.isMissing("string"));
     }
 
-//arseBolean
-   @Test
+    // arseBolean
+    @Test
     void testParseBoolean() {
 
     }
 
+    // parseDate
 
-    //parseDate
     @Test
-    void testParseDate() {
-
+    void parseDate_keepsOnlyTheDate() {
+        assertEquals(LocalDate.of(1984, 01, 01),
+                SetterHelperMethods.parseDate("tabledDate", "1984-01-01T00:00:00+00:00"));
     }
 
-    //parseInt
-    
+    @Test
+    void parseDate_throws_whenNull() {
+        assertThrows(IllegalArgumentException.class,
+                () -> SetterHelperMethods.parseDate("tabledDate", null));
+    }
+
+    @Test
+    void parseDate_throws_whenNotADate() {
+        assertThrows(IllegalArgumentException.class,
+                () -> SetterHelperMethods.parseDate("tabledDate", "string"));
+    }
+
+    @Test
+    void parseDate_throws_whenNoTimePart() {
+        assertThrows(IllegalArgumentException.class,
+                () -> SetterHelperMethods.parseDate("tabledDate", "1994-06-06"));
+    }
+
+    // parseInt
+
     @Test
     void parseInt_returnsNumber() {
         assertEquals(363636, SetterHelperMethods.parseInt("documentID", "363636"));
@@ -54,9 +79,9 @@ public class SetterHelperMethodsTest {
         assertEquals(363636, SetterHelperMethods.parseInt("documentID", " 363636 "));
     }
 
-    @Test
+    @Test // TODO is this needed?
     void parseInt_handlesNegative() {
-        assertEquals(363636, SetterHelperMethods.parseInt("documentID", "363636"));
+        assertEquals(-63636, SetterHelperMethods.parseInt("documentID", "-63636"));
     }
 
     @Test
