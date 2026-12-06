@@ -1,10 +1,11 @@
 // import java.net.http.HttpClient;
 // import java.util.List;
 
-// public class Embedder {
+public class Embedder {
     
-// reference to localhost, to get Ollama from installation location (static final) never changes)
-// Use HttpClient.newBuilder() with connectTimeout to give up if Ollama isn't responding (Durtion in sconds, same as the API), then build()
+// reference to localhost, to get Ollama from running location (static final) never changes)
+// Use HttpClient.newBuilder() with connectTimeout to give up if Ollama isn't responding 
+// (Durtion in sconds, same as the API), then build()
 
 // Make a new mapper (private, static, final)
 
@@ -29,6 +30,10 @@
 // check the count
 // store each vector in the correct place? 
 
+public static Embedder.embed(String model, String[] texts, int batchSize) {
 
-
+    
+    returns float[][];
+};
 }
+
