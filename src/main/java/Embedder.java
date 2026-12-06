@@ -1,6 +1,8 @@
 // import java.net.http.HttpClient;
 // import java.util.List;
 
+import java.util.List;
+
 public class Embedder {
     
 // reference to localhost, to get Ollama from running location (static final) never changes)
@@ -30,10 +32,9 @@ public class Embedder {
 // check the count
 // store each vector in the correct place? 
 
-public static Embedder.embed(String model, String[] texts, int batchSize) {
+public static void embed(String model, List<String> texts, int batchSize) {
 
-    
-    returns float[][];
-};
+
+}
 }
 

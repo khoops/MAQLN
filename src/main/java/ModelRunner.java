@@ -1,4 +1,5 @@
 
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
@@ -8,44 +9,43 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-private static final int BATCH_SIZE = 50; // how many passed in at a time
-private final String model; // the model, for Ollama
-private final List<String> questionIDs = new ArrayList<>(); // for referencing wher the vectors come back
-private final List<String> questionTexts = new ArrayList<>(); // the questions
-private float[][] questionVectors; // get text of question node of JSON from written documetn
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonToken;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ModelRunner {
+
+    private static final int BATCH_SIZE = 50; // how many passed in at a time
+    private final String model; // the model, for Ollama
+    private final List<String> questionIDs = new ArrayList<>(); // for referencing wher the vectors come back
+    private final List<String> questionTexts = new ArrayList<>(); // the questions
+        private final List<String> answerTexts = new ArrayList<>(); // the answers (unused for now)
+    private float[][] questionVectors; // get text of question node of JSON from written documetn
+
     ModelRunner(String model){
 
+ObjectMapper mapper = new ObjectMapper();
 
-    
-FileReader fr = new FileReader();
+try (JsonParser parser = mapper.createParser(new File("output/questions.json"))) {
 
 
 int progress;
 
+while (parser.nextToken() == JsonToken.FIELD_NAME) {
 
+parser.nextToken();
+JsonNode question = mapper.readTree(parser);
 
-while (questions.questionID != null) {
+questionIDs.add(question.get("documentID").asInt());
+questionTexts.add(question.get("questionText").asText());
+answerTexts.add(question.get("answerText").asText()); //Unusued for nowTODO activate these
 
-questions = fr.read("output\\questions.json");
-
-        progress = batchSize + progress;
-
-        for (Question question : questions) {
-
-            if (questions[progress].questionText == "") {
-                texts[] += question.get("questionText");
-
-                questionIDs[] += question.get("questionID"); //this will remain in the correct order for later comparison
-                progress++;
-            }
-        }
     }
 
-float[][] vectors = Embedder.embed(model, texts, batchSize);{
+float[][] vectors = Embedder.embed(model, questionTexts, BATCH_SIZE);{
      
 
 
+        }}
     }}
-}
