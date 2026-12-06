@@ -1,41 +1,76 @@
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.List;
+import java.util.Map;
+
+import javax.xml.stream.events.StartDocument;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class Embedder {
-    
-// reference to localhost, to get Ollama from running location (static final) never changes)
-// Use HttpClient.newBuilder() with connectTimeout to give up if Ollama isn't responding 
-// (Durtion in sconds, same as the API), then build()
 
-// Make a new mapper (private, static, final)
+    // reference to localhost, to get Ollama from running location (static final)
+    // never changes)
+    private static final URI OLLAMA_URL = URI.create("http://localhost:11434");
 
-// Make a new method called embed, 
-// it returns a 3d array of floats (not doubles) (apparently floats are acceptable vs doubles and can assist speed) 
-// the parameters are the model name as a String a list of strings (the text) and and integer for the batch size (the number
-//     of items which will be considered for each loop, probably 50 to start)
-// )
+    // Use HttpClient.newBuilder() with connectTimeout to give up if Ollama isn't
+    // responding
+    // (Durtion in sconds, same as the API), then build()
 
-// defein the 3d array as a new instance of float[][] which looks at the size of the List<String> and sets it in the first position
-// float[textBlocks.size()][];
+    private static final HttpClient CLIENT = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .build();
 
-// loop through the new float[][], using the size of textBlocks as the limter.
+    // Make a new mapper (private, static, final)
 
-// For each pass
-// cut out this batch
-// build the JSON
-// build the request
-// send it
-// check the status
-// read the embeddings
-// check the count
-// store each vector in the correct place? 
+    private static final ObjectMapper mapper = new ObjectMapper();
 
-public static float[][] embed(String model, List<String> texts, int batchSize) {
-    
-    
-    
-    return float[][];
+    // Make a new method called embed,
+    // it returns a 3d array of floats (not doubles) (apparently floats are
+    // acceptable vs doubles and can assist speed)
+    // the parameters are the model name as a String a list of strings (the text)
+    // and and integer for the batch size (the number
+    // of items which will be considered for each loop, probably 50 to start)
+    // )
+    public static float[][] embed(String model, List<String> texts, int batchSize) throws JsonProcessingException {
 
+        // defein the 3d array as a new instance of float[][] which looks at the size of
+        // the List<String> and sets it in the first position
+        float[][] vectors = new float[texts.size()][];
 
+        // loop through the new float[][], using the size of textBlocks as the limter.
+        for (int start = 0; start < texts.size(); start += batchSize) {
+
+            // For each pass
+            // cut out this batch
+            int end = Math.min(start + batchSize, texts.size()); // the end is defined as the point when the smallest
+                                                                 // value
+            // of the two, which accomodates the situation where there are fewer questions
+            // than the batch
+            List<String> batch = texts.subList(start, end);
+
+            // build the JSON
+
+            String json = mapper.writeValueAsString(Map.of("model", model, "input", batch));
+            // build the request
+
+            HttpRequest request = HttpRequest.newBuilder(OLLAMA_URL)
+                .header("content type", "json")
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+            // send it
+            // check the status
+            // read the embeddings
+            // check the count
+            // store each vector in the correct place?
+            
+
+        }
+        return vectors;
+
+    }
 }
-}
-
