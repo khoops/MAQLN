@@ -1,6 +1,3 @@
-// import java.net.http.HttpClient;
-// import java.util.List;
-
 import java.util.List;
 
 public class Embedder {
@@ -32,7 +29,11 @@ public class Embedder {
 // check the count
 // store each vector in the correct place? 
 
-public static void embed(String model, List<String> texts, int batchSize) {
+public static float[][] embed(String model, List<String> texts, int batchSize) {
+    
+    
+    
+    return float[][];
 
 
 }

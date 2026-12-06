@@ -20,32 +20,32 @@ public class ModelRunner {
     private final String model; // the model, for Ollama
     private final List<String> questionIDs = new ArrayList<>(); // for referencing wher the vectors come back
     private final List<String> questionTexts = new ArrayList<>(); // the questions
-        private final List<String> answerTexts = new ArrayList<>(); // the answers (unused for now)
+    private final List<String> answerTexts = new ArrayList<>(); // the answers (unused for now)
     private float[][] questionVectors; // get text of question node of JSON from written documetn
 
-    ModelRunner(String model){
+    ModelRunner(String model) {
 
-ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = new ObjectMapper();
 
-try (JsonParser parser = mapper.createParser(new File("output/questions.json"))) {
+        try (JsonParser parser = mapper.createParser(new File("output/questions.json"))) {
 
+            int progress;
 
-int progress;
+            while (parser.nextToken() == JsonToken.FIELD_NAME) {
 
-while (parser.nextToken() == JsonToken.FIELD_NAME) {
+                parser.nextToken();
+                JsonNode question = mapper.readTree(parser);
 
-parser.nextToken();
-JsonNode question = mapper.readTree(parser);
+                questionIDs.add(question.get("documentID").asInt());
+                questionTexts.add(question.get("questionText").asText());
+                answerTexts.add(question.get("answerText").asText()); // Unusued for nowTODO activate these
 
-questionIDs.add(question.get("documentID").asInt());
-questionTexts.add(question.get("questionText").asText());
-answerTexts.add(question.get("answerText").asText()); //Unusued for nowTODO activate these
+            }
 
+            float[][] vectors = Embedder.embed(model, questionTexts, BATCH_SIZE);
+            {
+
+            }
+        }
     }
-
-float[][] vectors = Embedder.embed(model, questionTexts, BATCH_SIZE);{
-     
-
-
-        }}
-    }}
+}
