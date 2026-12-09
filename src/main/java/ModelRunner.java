@@ -17,7 +17,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class ModelRunner {
 
     private static final int BATCH_SIZE = 50; // how many passed in at a time
-    private final String model; // the model, for Ollama
     private final List<String> questionIDs = new ArrayList<>(); // for referencing wher the vectors come back
     private final List<String> questionTexts = new ArrayList<>(); // the questions
     private final List<String> answerTexts = new ArrayList<>(); // the answers (unused for now)
@@ -25,12 +24,9 @@ public class ModelRunner {
 
     ModelRunner(String model) throws IOException, InterruptedException {
 
-        this.model = "";
         ObjectMapper mapper = new ObjectMapper();
 
         try (JsonParser parser = mapper.createParser(new File("output/questions.json"))) {
-
-            int progress;
 
             while (parser.nextToken() == JsonToken.FIELD_NAME) {
 
@@ -45,6 +41,12 @@ public class ModelRunner {
 
             float[][] vectors = Embedder.embed(model, questionTexts, BATCH_SIZE);
             {
+
+            }
+
+            //Debugging
+            if (vectors != null) {
+                System.out.println("Vectors written");
 
             }
         }
