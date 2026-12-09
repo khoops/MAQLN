@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -9,25 +10,25 @@ import java.util.Map;
 import javax.xml.stream.events.StartDocument;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class Embedder {
 
     // reference to localhost, to get Ollama from running location (static final)
     // never changes)
-    private static final URI OLLAMA_URL = URI.create("http://localhost:11434");
+    private static final URI OLLAMA_URL = URI.create("http://localhost:11434/api/embed");
 
-    // Use HttpClient.newBuilder() with connectTimeout to give up if Ollama isn't
-    // responding
-    // (Durtion in sconds, same as the API), then build()
-
-    private static final HttpClient CLIENT = HttpClient.newBuilder()
+    // Use HttpClient.newBuilder()
+    private static final HttpClient HTTP = HttpClient.newBuilder()
+            // with connectTimeout to give up if Ollama isn't
+            // responding
             .connectTimeout(Duration.ofSeconds(10))
             .build();
-
+    // (Durtion in sconds, same as the API), then build()
     // Make a new mapper (private, static, final)
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper MAPPER = new ObjectMapper();
 
     // Make a new method called embed,
     // it returns a 3d array of floats (not doubles) (apparently floats are
@@ -55,7 +56,7 @@ public class Embedder {
 
             // build the JSON
 
-            String json = mapper.writeValueAsString(Map.of("model", model, "input", batch));
+            String json = MAPPER.writeValueAsString(Map.of("model", model, "input", batch));
             // build the request
 
             HttpRequest request = HttpRequest.newBuilder(OLLAMA_URL)
@@ -63,11 +64,22 @@ public class Embedder {
                 .POST(HttpRequest.BodyPublishers.ofString(json))
                 .build();
             // send it
-            // check the status
-            // read the embeddings
+
+            HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+            // check the status for anything other than 200
+
+            if (response.statusCode() != 200) 
+                throw new IOException("Following send attempt to Ollama: " + 
+                response.statusCode() + " - " + response.body());
+            {
+
+                        // read the embeddings
+            JsonNode returned = MAPPER.readTree(response.body()).path("embeddings");
+
             // check the count
+             if (returned.size() != batch.size()) {throw new IOException("mismatched vectors vs questions value");
             // store each vector in the correct place?
-            
+             }
 
         }
         return vectors;
