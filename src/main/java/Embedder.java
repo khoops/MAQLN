@@ -9,7 +9,6 @@ import java.util.Map;
 
 import javax.xml.stream.events.StartDocument;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -37,7 +36,8 @@ public class Embedder {
     // and and integer for the batch size (the number
     // of items which will be considered for each loop, probably 50 to start)
     // )
-    public static float[][] embed(String model, List<String> texts, int batchSize) throws JsonProcessingException {
+    public static float[][] embed(String model, List<String> texts, int batchSize)
+            throws IOException, InterruptedException {
 
         // defein the 3d array as a new instance of float[][] which looks at the size of
         // the List<String> and sets it in the first position
@@ -60,29 +60,37 @@ public class Embedder {
             // build the request
 
             HttpRequest request = HttpRequest.newBuilder(OLLAMA_URL)
-                .header("content type", "json")
-                .POST(HttpRequest.BodyPublishers.ofString(json))
-                .build();
+                    .header("content type", "json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
             // send it
 
             HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
             // check the status for anything other than 200
 
-            if (response.statusCode() != 200) 
-                throw new IOException("Following send attempt to Ollama: " + 
-                response.statusCode() + " - " + response.body());
+            if (response.statusCode() != 200)
+                throw new IOException("Following send attempt to Ollama: " +
+                        response.statusCode() + " - " + response.body());
             {
 
-                        // read the embeddings
-            JsonNode returned = MAPPER.readTree(response.body()).path("embeddings");
+                // read the embeddings
+                JsonNode returned = MAPPER.readTree(response.body()).path("embeddings");
 
-            // check the count
-             if (returned.size() != batch.size()) {throw new IOException("mismatched vectors vs questions value");
-            // store each vector in the correct place?
-             }
+                // check the count
+                if (returned.size() != batch.size()) {
+                    throw new IOException("mismatched vectors vs questions value");
 
+                }
+                // add normalised values to vectors
+                for (int i = 0; i < returned.size(); i++) {
+                    vectors[start + i] = normalise(returned.get(i));
+                }
+                System.out.println("Embedding compelte");
+            }
         }
         return vectors;
-
     }
+
+//normalise function goes here TODO
+
 }
