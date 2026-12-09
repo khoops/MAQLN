@@ -23,8 +23,9 @@ public class ModelRunner {
     private final List<String> answerTexts = new ArrayList<>(); // the answers (unused for now)
     private float[][] questionVectors; // get text of question node of JSON from written documetn
 
-    ModelRunner(String model) {
+    ModelRunner(String model) throws IOException, InterruptedException {
 
+        this.model = "";
         ObjectMapper mapper = new ObjectMapper();
 
         try (JsonParser parser = mapper.createParser(new File("output/questions.json"))) {
@@ -36,7 +37,7 @@ public class ModelRunner {
                 parser.nextToken();
                 JsonNode question = mapper.readTree(parser);
 
-                questionIDs.add(question.get("documentID").asInt());
+                questionIDs.add(question.get("documentId").asText());
                 questionTexts.add(question.get("questionText").asText());
                 answerTexts.add(question.get("answerText").asText()); // Unusued for nowTODO activate these
 

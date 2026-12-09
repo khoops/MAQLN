@@ -7,6 +7,8 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.lucene.util.VectorUtil;
+
 import javax.xml.stream.events.StartDocument;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -92,5 +94,14 @@ public class Embedder {
     }
 
 //normalise function goes here TODO
+
+static float[] normalise(JsonNode numbers) {
+    float[] v = new float[numbers.size()];
+   
+    for (int i = 0; i < v.length; i++) {
+        v[i] = (float) numbers.get(i).asDouble();
+    }
+    return VectorUtil.l2normalize(v);
+}
 
 }
