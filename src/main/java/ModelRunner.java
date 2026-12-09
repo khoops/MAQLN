@@ -3,6 +3,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,16 +40,23 @@ public class ModelRunner {
 
             }
 
-            float[][] vectors = Embedder.embed(model, questionTexts, BATCH_SIZE);
-            {
+    //     Path path = (method for defining path to model, including timestamp)
 
-            }
+    //     float[][] savedVectors= if savedVectors exists at path, load 
+    // (using method to pass into savedVectors[][]) saved vectors, otherwise, set savedVectors to Null
+
+    //     if savedVectors != null then { questionVectrs = savedVectors } else    
+
+            questionVectors = Embedder.embed(model, questionTexts, BATCH_SIZE);
+
+    // use method to save with params (path, questionIDs and questionVectors)
 
             //Debugging
-            if (vectors != null) {
+            if (questionVectors != null) {
                 System.out.println("Vectors written");
 
-            }
+            }}
         }
+
+
     }
-}

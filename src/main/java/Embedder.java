@@ -9,8 +9,6 @@ import java.util.Map;
 
 import org.apache.lucene.util.VectorUtil;
 
-import javax.xml.stream.events.StartDocument;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -93,7 +91,7 @@ public class Embedder {
         return vectors;
     }
 
-//normalise function goes here TODO
+//normalise function goes here
 
 static float[] normalise(JsonNode numbers) {
     float[] v = new float[numbers.size()];
