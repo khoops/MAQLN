@@ -1,8 +1,11 @@
+import java.io.IOException;
 
 public class MainForModelling {
 
-    String model = "nomic-embed-text";
+    public static void main(String[] args) throws IOException, InterruptedException {
 
-    void ModelRunner(String model) {};
+        String model = "nomic-embed-text";
 
+         new ModelRunner(model);
+    }
 }
