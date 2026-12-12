@@ -1,9 +1,7 @@
-import java.io.File;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.sql.Time;
-import java.time.LocalTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,8 +15,15 @@ public class VectorManager {
             .enable(SerializationFeature.INDENT_OUTPUT); // one line for each ID, with arrays following on the same
                                                          // line.
 
-    // path defining method, takes (model)
 
+    /**
+     * generates the path of the vector storage file by taking the model name,
+     * cleaning it, and adding
+     * "vectors.json"
+     * 
+     * @param model
+     * @return
+     */
     public static Path path(String model) {
         {
             String cleanedName = model.replace("^\\.+", "").replaceAll("[\\\\/:*?\"<>|]", "");
@@ -26,7 +31,15 @@ public class VectorManager {
         }
     }
 
-    // save method (path, list<String> of IDs float[][] vectors)
+    /**
+     * saves LinkedhashMap of vectors to file
+     * 
+     * @param path
+     * @param questionIds
+     * @param questionVectors
+     * @throws IOException
+     */
+
     static void save(Path path, List<String> questionIds, float[][] questionVectors) throws IOException {
         Files.createDirectories(path.getParent());
 
