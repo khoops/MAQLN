@@ -7,15 +7,15 @@ public class VectorManager {
 
     // path defining method, takes (model)
 
-    public static Path path (String model) {
-    {
-    String cleanedName = model.replaceAll("[^a-zA-Z]", "");
-    return Path.of(String.toString(LocalTime.now)+" "+model+" vectors");
-    }
+    public static Path path(String model) {
+        {
+            String cleanedName = model.replace("^\\.+", "").replaceAll("[\\\\/:*?\"<>|]", "");
+            return Path.of("output",cleanedName + " vectors"+".bin");
+        }
     }
 
     // save method (path, list<String> of IDs float[][] vectors)
-        public static void save(Path path, List<String> questionIDs, float[][] questionVectors) {
+    public static void save(Path path, List<String> questionIDs, float[][] questionVectors) {
     }
 
     // File.createDirectories(file.getParent())
@@ -36,7 +36,5 @@ public class VectorManager {
         return null;
 
     }
-
-
 
 }
