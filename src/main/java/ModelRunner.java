@@ -3,6 +3,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -40,23 +41,34 @@ public class ModelRunner {
 
             }
 
-    //     Path path = (method for defining path to model, including timestamp)
+            // Path path = (method for defining path to model, including timestamp)
 
-    //     float[][] savedVectors= if savedVectors exists at path, load 
-    // (using method to pass into savedVectors[][]) saved vectors, otherwise, set savedVectors to Null
+            Path path = VectorManager.path(model);
 
-    //     if savedVectors != null then { questionVectrs = savedVectors } else    
+            // float[][] savedVectors= if savedVectors exists at path, load
+            // (using method to pass into savedVectors[][]) saved vectors, otherwise, set
+            // savedVectors to Null
+            float[][] savedVectors = null;
+            if (Files.exists(path)) {
+                savedVectors = VectorManager.load(path, questionIDs.size());
 
-            questionVectors = Embedder.embed(model, questionTexts, BATCH_SIZE);
+            }
+            // if savedVectors != null then { questionVectrs = savedVectors } else
+            if (savedVectors != null) {
+                questionVectors = savedVectors;
 
-    // use method to save with params (path, questionIDs and questionVectors)
+            } else {
+                questionVectors = Embedder.embed(model, questionTexts, BATCH_SIZE);
 
-            //Debugging
+                // use method to save with params (path, questionIDs and questionVectors)
+                VectorManager.save(path, questionIDs, questionVectors);
+            }
+            // Debugging
             if (questionVectors != null) {
                 System.out.println("Vectors written");
 
-            }}
+            }
         }
 
-
     }
+}
