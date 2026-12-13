@@ -50,7 +50,7 @@ public class ModelRunner {
             // savedVectors to Null
             float[][] savedVectors = null;
             if (Files.exists(path)) {
-                savedVectors = VectorManager.load(path, questionIDs.size());
+                savedVectors = VectorManager.load(path, questionIDs);
 
             }
             // if savedVectors != null then { questionVectrs = savedVectors } else
