@@ -45,6 +45,7 @@ Thumbs.db
 
 # Generated output
 questions.json
+nomic-embed-text vectors.json
 
 #Private info
 DiscreteVariables.java
