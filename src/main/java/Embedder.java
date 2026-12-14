@@ -4,6 +4,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -60,7 +61,7 @@ public class Embedder {
             // build the request
 
             HttpRequest request = HttpRequest.newBuilder(OLLAMA_URL)
-                    .header("content type", "json")
+                    .header("Content-Type", "json")
                     .POST(HttpRequest.BodyPublishers.ofString(json))
                     .build();
             // send it
@@ -85,7 +86,7 @@ public class Embedder {
                 for (int i = 0; i < returned.size(); i++) {
                     vectors[start + i] = normalise(returned.get(i));
                 }
-                System.out.println("Embedding compelte");
+                System.out.println("Embedding compelete: "+end+"@"+LocalDateTime.now());
             }
         }
         return vectors;
