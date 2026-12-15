@@ -1,5 +1,7 @@
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
@@ -14,7 +16,12 @@ public class SimilarityChecker {
     record SimilarityResultPair(String questionIdForSimilarityResultPair, float likenessScoreForSimilarityResultPair) {
     }
 
-    public SimilarityChecker(List<String> questionIDs, float[][] questionVectors, int resultsRange) {
+    // Map for accumulating each Question with it's top N similar questions
+    private final static Map<String, PriorityQueue<SimilarityResultPair>> eachQuestionAndItsTopResults = new LinkedHashMap<>();
+
+    
+    public static Map<String,PriorityQueue<SimilarityChecker.SimilarityResultPair>> similarityChecker(List<String> questionIDs, float[][] questionVectors, int resultsRange) {
+
         int centralQuestionProgress = 0;
 
         for (String centralQuestionID : questionIDs) {
@@ -38,19 +45,24 @@ public class SimilarityChecker {
                         topSimilarResultsQueue.poll();
                         topSimilarResultsQueue.add(resultsPair);
 
+                    }
+
                 }
+                eachQuestionAndItsTopResults.put(centralQuestionID, topSimilarResultsQueue);
+                centralQuestionProgress++;
 
+                System.out.println(eachQuestionAndItsTopResults.toString());
             }
-            centralQuestionProgress++;
         }
+        return eachQuestionAndItsTopResults;
     }
 
-    public List<String> topMatches(int resultsRange) {
+    // public List<String> topMatches(int resultsRange) {
 
-        List<String> results;
+    // List<String> results;
 
-        return results;
+    // return void;
 
-    }
+    // }
 
 }
