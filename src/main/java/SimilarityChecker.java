@@ -11,8 +11,10 @@ import org.apache.lucene.util.VectorUtil;
  */
 public class SimilarityChecker {
 
-    // custom class for pairing IDs with scores
-    record SimilarityResultPair(String questionIdForSimilarityResultPair, float likenessScoreForSimilarityResultPair) {
+    // custom class for pairing IDs with scores.
+    // for the sake of berevity the question ID of the question being compared is "id"
+    // and the likeness score produced by comparing the central to the compared is "score"
+    record SimilarityResultPair(String id, float score) {
     }
 
     // Map for accumulating each Question with it's top N similar questions
@@ -27,7 +29,7 @@ public class SimilarityChecker {
             int comparedQuestionProgress = 0;
 
             PriorityQueue<SimilarityResultPair> topSimilarResultsQueue = new PriorityQueue<>(
-                    Comparator.comparingDouble(SimilarityResultPair::likenessScoreForSimilarityResultPair));
+                    Comparator.comparingDouble(SimilarityResultPair::score));
 
             for (String comparedQuestionID : questionIDs) {
                 if (comparedQuestionID != centralQuestionID) {
@@ -40,7 +42,7 @@ public class SimilarityChecker {
 
                         topSimilarResultsQueue.add(resultsPair);
 
-                    } else if (likenessScore > topSimilarResultsQueue.peek().likenessScoreForSimilarityResultPair()) {
+                    } else if (likenessScore > topSimilarResultsQueue.peek().score()) {
                         topSimilarResultsQueue.poll();
                         topSimilarResultsQueue.add(resultsPair);
 
