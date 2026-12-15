@@ -28,19 +28,16 @@ public class SimilarityChecker {
                     float likenessScore = VectorUtil.dotProduct(questionVectors[centralQuestionProgress],
                             questionVectors[comparedQuestionProgress]);
 
-                            SimilarityResultPair resultsPair = new SimilarityResultPair(comparedQuestionID, likenessScore);
+                    SimilarityResultPair resultsPair = new SimilarityResultPair(comparedQuestionID, likenessScore);
 
                     if (topSimilarResultsQueue.size() < resultsRange) {
 
-                        topSimilarResultsQueue.add(likenessScore);
+                        topSimilarResultsQueue.add(resultsPair);
 
-                    } else if (likenessScore > topSimilarResultsQueue.peek()) {
+                    } else if (likenessScore > topSimilarResultsQueue.peek().likenessScoreForSimilarityResultPair()) {
                         topSimilarResultsQueue.poll();
-                        topSimilarResultsQueue.add(likenessScore);
+                        topSimilarResultsQueue.add(resultsPair);
 
-                    } // TODO - this only adds the score, not the Question ID, it need to collect
-                      // _both_ the
-                      // question ID and the likenessScore.
                 }
 
             }
