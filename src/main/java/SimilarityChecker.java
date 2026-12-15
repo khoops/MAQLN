@@ -1,3 +1,4 @@
+import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -55,7 +56,7 @@ public class SimilarityChecker {
             eachQuestionAndItsTopResults.put(centralQuestionID, topSimilarResultsQueue);
             centralQuestionProgress++;
 
-            System.out.println(eachQuestionAndItsTopResults.toString());
+            System.out.println("AQ #"+centralQuestionProgress+" run "+comparedQuestionProgress+" times @"+System.nanoTime());
             System.out.println();
 
         }

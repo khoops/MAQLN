@@ -21,7 +21,7 @@ public class ModelRunner {
                                                                      // ocnvention)
     private float[][] questionVectors; // get text of question node of JSON from written documetn
 
-    //getters for transferring to similarityChecker
+    // getters for transferring to similarityChecker
     public List<String> getQuestionIDs() {
         return questionIDs;
     }
@@ -42,7 +42,11 @@ public class ModelRunner {
 
             parser.nextToken();
 
-            while ((parser.nextToken() == JsonToken.FIELD_NAME) && (counter!=4)) {
+            while ((parser.nextToken() == JsonToken.FIELD_NAME)
+
+                    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                    && (counter != 1000)) { // TODO the counter limit is for testing only
+                // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
                 // debugger
                 System.out.println("While cond. met @ " + counter);
