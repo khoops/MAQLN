@@ -1,0 +1,49 @@
+
+Similarity viewer
+ · HTML
+<!DOCTYPE html>
+<html>
+<body>
+ 
+<select id="source"></select>
+<div id="results"></div>
+ 
+<script>
+let data = {};
+ 
+// Make ten boxes for id and score
+for (let i = 0; i < 10; i++) {
+  document.getElementById("results").innerHTML +=
+    '<div><input class="id" readonly> <input class="score" readonly></div>';
+}
+ 
+// Load the JSON, then make the dropdown
+fetch("/output/nomic-embed-textsimilarity results.json")
+  .then(response => response.json())
+  .then(json => {
+    data = json;
+    const select = document.getElementById("source");
+    for (const key in data) {
+      select.innerHTML += "<option>" + key + "</option>";
+    }
+    show(select.value);
+  });
+ 
+// depending on the item you selsect, populate the ten boxes
+document.getElementById("source").onchange = function () {
+  show(this.value);
+};
+ 
+function show(key) {
+  const ids = document.querySelectorAll(".id");
+  const scores = document.querySelectorAll(".score");
+  for (let i = 0; i < 10; i++) {
+    const values = data[key][i];
+    ids[i].value = values.id;
+    scores[i].value = values.score;
+  }
+}
+</script>
+ 
+</body>
+</html>
