@@ -14,19 +14,17 @@ import com.fasterxml.jackson.databind.SerializationFeature;
  */
 public class SimilarityResultsManager {
 
-     private static final ObjectMapper MAPPER = new ObjectMapper()
+    private static final ObjectMapper MAPPER = new ObjectMapper()
             .enable(SerializationFeature.INDENT_OUTPUT); // one line for each ID, with arrays following on the same
                                                          // line.
+
     public static void save(Map<String, PriorityQueue<SimilarityChecker.SimilarityResultPair>> resultsList,
             String model) throws StreamWriteException, DatabindException, IOException {
         Path path = VectorManager.path(model, "similarity results");
 
         Files.createDirectories(path.getParent());
-        
-        for (int i = 0; i < resultsList.size(); i++) {
-                  MAPPER.writeValue(path.toFile(), resultsList.toString());
-            }
-        }
 
-     
+        MAPPER.writeValue(path.toFile(), resultsList);
     }
+
+}

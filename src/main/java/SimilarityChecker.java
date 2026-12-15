@@ -3,7 +3,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
-import java.util.Queue;
 
 import org.apache.lucene.util.VectorUtil;
 
@@ -19,8 +18,8 @@ public class SimilarityChecker {
     // Map for accumulating each Question with it's top N similar questions
     private final static Map<String, PriorityQueue<SimilarityResultPair>> eachQuestionAndItsTopResults = new LinkedHashMap<>();
 
-    
-    public static Map<String,PriorityQueue<SimilarityChecker.SimilarityResultPair>> similarityChecker(List<String> questionIDs, float[][] questionVectors, int resultsRange) {
+    public static Map<String, PriorityQueue<SimilarityChecker.SimilarityResultPair>> similarityChecker(
+            List<String> questionIDs, float[][] questionVectors, int resultsRange) {
 
         int centralQuestionProgress = 0;
 
@@ -48,21 +47,17 @@ public class SimilarityChecker {
                     }
 
                 }
-                eachQuestionAndItsTopResults.put(centralQuestionID, topSimilarResultsQueue);
-                centralQuestionProgress++;
-
-                System.out.println(eachQuestionAndItsTopResults.toString());
+                comparedQuestionProgress++;
             }
+
+            eachQuestionAndItsTopResults.put(centralQuestionID, topSimilarResultsQueue);
+            centralQuestionProgress++;
+
+            System.out.println(eachQuestionAndItsTopResults.toString());
+            System.out.println();
+
         }
         return eachQuestionAndItsTopResults;
     }
-
-    // public List<String> topMatches(int resultsRange) {
-
-    // List<String> results;
-
-    // return void;
-
-    // }
 
 }

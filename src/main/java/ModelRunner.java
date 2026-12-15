@@ -13,8 +13,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ModelRunner {
 
-
-
     private static final int BATCH_SIZE = 50; // how many passed in at a time
     private final List<String> questionIDs = new ArrayList<>(); // for referencing wher the vectors come back
     private final List<String> questionTexts = new ArrayList<>(); // the questions
@@ -44,7 +42,7 @@ public class ModelRunner {
 
             parser.nextToken();
 
-            while (parser.nextToken() == JsonToken.FIELD_NAME) {
+            while ((parser.nextToken() == JsonToken.FIELD_NAME) && (counter!=4)) {
 
                 // debugger
                 System.out.println("While cond. met @ " + counter);
@@ -61,7 +59,7 @@ public class ModelRunner {
 
             // Path path = (method for defining path to model, including timestamp)
 
-            Path path = VectorManager.path(model);
+            Path path = VectorManager.path(model, "vector");
 
             // float[][] savedVectors= if savedVectors exists at path, load
             // (using method to pass into savedVectors[][]) saved vectors, otherwise, set
