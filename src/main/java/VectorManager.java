@@ -26,10 +26,10 @@ public class VectorManager {
      * @param model
      * @return
      */
-    public static Path path(String model) {
+    public static Path path(String model, String outputType) {
         {
             String cleanedName = model.replace("^\\.+", "").replaceAll("[\\\\/:*?\"<>|]", "");
-            return Path.of("output", cleanedName + " vectors" + ".json");
+            return Path.of("output", cleanedName + outputType + ".json");
         }
     }
 
