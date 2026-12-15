@@ -1,4 +1,6 @@
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
 
 import org.apache.lucene.search.similarities.Similarity;
 
@@ -11,15 +13,16 @@ final int RESULTS_RANGE = 10;
 
 //model to use
         String model = "nomic-embed-text";
-
         
+        Path path = VectorManager.path(model);        
+
         ModelRunner runner = new ModelRunner(model);
 
-        SimilarityChecker = new SimilarityChecker(runner.getQuestionIDs(), runner.getQuestionVectors));
+        SimilarityChecker checker = new SimilarityChecker(runner.getQuestionIDs(), runner.getQuestionVectors());
 
-        results = checker.topMatches(RESULTS_RANGE);
+        List<String> results = checker.topMatches(RESULTS_RANGE); //should this be a different kind of list, or <Integer>?
 
-        finder.save(path, results);
+        SimilarityChecker.save(path, results);
 
 
         

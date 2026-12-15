@@ -13,11 +13,24 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ModelRunner {
 
+
+
     private static final int BATCH_SIZE = 50; // how many passed in at a time
     private final List<String> questionIDs = new ArrayList<>(); // for referencing wher the vectors come back
     private final List<String> questionTexts = new ArrayList<>(); // the questions
-    private final List<String> answerPlainTexts = new ArrayList<>(); // the answers (unused for now) (note the original JSON has the inconsitent "plain" naming ocnvention)
+    private final List<String> answerPlainTexts = new ArrayList<>(); // the answers (unused for now) (note the original
+                                                                     // JSON has the inconsitent "plain" naming
+                                                                     // ocnvention)
     private float[][] questionVectors; // get text of question node of JSON from written documetn
+
+    //getters for transferring to similarityChecker
+    public List<String> getQuestionIDs() {
+        return questionIDs;
+    }
+
+    public float[][] getQuestionVectors() {
+        return questionVectors;
+    }
 
     ModelRunner(String model) throws IOException, InterruptedException {
 
