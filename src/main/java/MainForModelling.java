@@ -20,13 +20,12 @@ final int RESULTS_RANGE = 10;
 
         ModelRunner runner = new ModelRunner(model);
 
-        Map<String,PriorityQueue<SimilarityChecker.SimilarityResultPair>> list = SimilarityChecker.similarityChecker(runner.getQuestionIDs(), runner.getQuestionVectors(),RESULTS_RANGE);
+        Map<String,PriorityQueue<SimilarityChecker.SimilarityResultPair>> resultsList = SimilarityChecker.similarityChecker(runner.getQuestionIDs(), runner.getQuestionVectors(),RESULTS_RANGE);
 
-        List<String> results = checker.topMatches(RESULTS_RANGE); //should this be a different kind of list, or <Integer>?
-
-        SimilarityChecker.save(path, results);
+       SimilarityResultsManager.save(path, resultsList);
 
 
         
     }
 }
+
